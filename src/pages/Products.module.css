@@ -66,7 +66,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 26px;
-  perspective: 1200px;
+  /* без perspective — см. комментарий к .stages в Delivery.module.css */
 }
 
 .card {

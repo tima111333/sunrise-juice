@@ -163,11 +163,13 @@ export default function Products() {
         .from(`.${styles.title}`, { opacity: 0, y: 44, duration: 0.9 }, '-=0.35')
         .from(`.${styles.lead}`, { opacity: 0, y: 26, duration: 0.8 }, '-=0.6')
 
-      /* Карточки выезжают волной: чем правее в ряду, тем позже. */
+      /* Карточки выезжают волной: чем правее в ряду, тем позже.
+         Без rotateX — с общей перспективой сетки он на каждом кадре менял
+         видимую высоту карточек тем сильнее, чем дальше они от центра. */
       gsap.from(`.${styles.card}`, {
         y: 110,
         opacity: 0,
-        rotateX: -12,
+        scale: 0.96,
         duration: 1,
         ease: 'power3.out',
         stagger: { each: 0.1, from: 'start' },

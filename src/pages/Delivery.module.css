@@ -196,7 +196,9 @@
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 34px 20px;
-  perspective: 1000px;
+  /* perspective здесь больше нет: общая на всю сетку точка схода искажала
+     карточки тем сильнее, чем дальше они от центра. Кубику иконки своя
+     перспектива задана прямо в transform. */
 }
 
 .stage {
@@ -280,10 +282,10 @@
 
 @keyframes spinCube {
   from {
-    transform: rotateX(-20deg) rotateY(0deg);
+    transform: perspective(420px) rotateX(-20deg) rotateY(0deg);
   }
   to {
-    transform: rotateX(-20deg) rotateY(360deg);
+    transform: perspective(420px) rotateX(-20deg) rotateY(360deg);
   }
 }
 

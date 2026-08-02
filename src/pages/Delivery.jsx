@@ -42,10 +42,13 @@ export default function Delivery() {
         },
       })
 
+      /* Без rotateY: у сетки была perspective с точкой схода в центре, и на
+         каждом кадре поворота левые карточки сжимались, а правые растягивались
+         — ряд выглядел неровным, пока анимация не закончится. */
       gsap.from(`.${styles.stage}`, {
         opacity: 0,
         y: 80,
-        rotateY: -25,
+        scale: 0.96,
         duration: 0.9,
         stagger: 0.12,
         ease: 'power3.out',
