@@ -1,4 +1,5 @@
 # SUNRISE JUICE
+https://tima111333.github.io/sunrise-juice/
 
 Многостраничный 3D-сайт бренда свежевыжатых соков: React + Vite, Three.js через
 React Three Fiber, GSAP ScrollTrigger, Lenis, Framer Motion, React Router.
