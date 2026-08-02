@@ -1,0 +1,270 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  transition: background 0.45s var(--ease-out), border-color 0.45s var(--ease-out),
+    box-shadow 0.45s var(--ease-out);
+}
+
+.solid {
+  background: rgba(255, 247, 236, 0.72);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  border-bottom-color: rgba(255, 107, 53, 0.18);
+  box-shadow: 0 10px 40px rgba(150, 70, 0, 0.12);
+}
+
+/* ---------- Тёмная тема меню (страница «Польза») ---------- */
+.dark {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.dark.solid {
+  background: rgba(29, 17, 0, 0.72);
+  border-bottom-color: rgba(255, 215, 0, 0.22);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+.dark .logoText,
+.dark .link,
+.dark .mobileLink {
+  color: #fff3e0;
+}
+
+.dark .link:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.dark .link.active,
+.dark .mobileLink.active {
+  color: var(--c-gold);
+}
+
+.dark .burger {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.dark .burger span {
+  background: #fff3e0;
+}
+
+.dark .mobile {
+  background: rgba(29, 17, 0, 0.9);
+  border-bottom-color: rgba(255, 215, 0, 0.2);
+}
+
+.dark .mobileLink.active {
+  background: rgba(255, 215, 0, 0.14);
+}
+
+.inner {
+  height: var(--nav-h);
+  width: min(1240px, 100% - 40px);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+/* ---------- Логотип ---------- */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logoMark {
+  width: 28px;
+  height: 28px;
+  border-radius: 50% 50% 50% 8%;
+  background: radial-gradient(circle at 32% 30%, #ffd700, var(--c-orange) 70%);
+  box-shadow: 0 0 18px rgba(255, 107, 53, 0.65);
+  animation: spinDrop 7s var(--ease-out) infinite;
+}
+
+@keyframes spinDrop {
+  0%,
+  100% {
+    border-radius: 50%;
+    transform: rotate(0deg) scale(1);
+  }
+  45% {
+    border-radius: 50% 50% 50% 6%;
+    transform: rotate(200deg) scale(0.92);
+  }
+  70% {
+    border-radius: 50%;
+    transform: rotate(300deg) scale(1.04);
+  }
+}
+
+.logoText {
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: 0.04em;
+  color: var(--c-text);
+}
+
+.logoText span {
+  color: var(--c-orange);
+  margin-left: 4px;
+}
+
+/* ---------- Ссылки ---------- */
+.links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.link {
+  position: relative;
+  display: block;
+  padding: 10px 16px 14px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--c-text);
+  opacity: 0.72;
+  border-radius: 12px;
+  transition: opacity 0.3s, background 0.3s, color 0.3s;
+}
+
+.link:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.link.active {
+  opacity: 1;
+  color: #b03d00;
+}
+
+/* Светящаяся точка — индикатор текущей страницы */
+.dot {
+  position: absolute;
+  left: 50%;
+  bottom: 5px;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background: var(--c-orange);
+  opacity: 0;
+  transform: scale(0.2);
+  transition: opacity 0.35s var(--ease-out), transform 0.35s var(--ease-out);
+}
+
+.link.active .dot {
+  opacity: 1;
+  transform: scale(1);
+  box-shadow: 0 0 10px 2px rgba(255, 107, 53, 0.9), 0 0 22px 6px rgba(255, 215, 0, 0.5);
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 10px 2px rgba(255, 107, 53, 0.9), 0 0 22px 6px rgba(255, 215, 0, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 16px 4px rgba(255, 107, 53, 1), 0 0 34px 10px rgba(255, 215, 0, 0.65);
+  }
+}
+
+/* ---------- Бургер ---------- */
+.burger {
+  display: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  position: relative;
+  background: rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.burger span {
+  position: absolute;
+  left: 12px;
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--c-text);
+  transition: transform 0.4s var(--ease-out), opacity 0.25s;
+}
+
+.burger span:nth-child(1) {
+  top: 16px;
+}
+.burger span:nth-child(2) {
+  top: 21px;
+}
+.burger span:nth-child(3) {
+  top: 26px;
+}
+
+.burgerOpen span:nth-child(1) {
+  transform: translateY(5px) rotate(45deg);
+}
+.burgerOpen span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0.2);
+}
+.burgerOpen span:nth-child(3) {
+  transform: translateY(-5px) rotate(-45deg);
+}
+
+/* ---------- Мобильное меню ---------- */
+.mobile {
+  position: absolute;
+  top: var(--nav-h);
+  left: 0;
+  right: 0;
+  padding: 16px 20px 28px;
+  background: rgba(255, 247, 236, 0.86);
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+  border-bottom: 1px solid rgba(255, 107, 53, 0.18);
+}
+
+.mobile ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.mobileLink {
+  display: block;
+  padding: 16px 12px;
+  font-family: 'Unbounded', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  border-radius: 14px;
+}
+
+.mobileLink.active {
+  color: #b03d00;
+  background: rgba(255, 107, 53, 0.12);
+}
+
+@media (max-width: 900px) {
+  .links {
+    display: none;
+  }
+  .burger {
+    display: block;
+  }
+}

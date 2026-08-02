@@ -1,0 +1,358 @@
+/**
+ * Характер страницы — «диспетчерская»: широкая карта-стол, рядом табло
+ * обратного отсчёта, ниже горизонтальная лента этапов с вращающимися кубиками.
+ */
+.page {
+  position: relative;
+  padding-top: calc(var(--nav-h) + 90px);
+  padding-bottom: 140px;
+  min-height: 100vh;
+  /* см. комментарий в Products.module.css — transform сломал бы fixed-фон */
+  top: var(--rubber-y);
+}
+
+.aura {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(50vw 50vw at 20% 8%, rgba(255, 215, 0, 0.42), transparent 60%),
+    radial-gradient(60vw 60vw at 92% 70%, rgba(120, 190, 220, 0.28), transparent 62%),
+    linear-gradient(170deg, #fff7ec 0%, var(--c-bg-2) 100%);
+  pointer-events: none;
+}
+
+.head {
+  max-width: 800px;
+}
+
+.eyebrow {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--c-orange);
+  margin-bottom: 14px;
+}
+
+.title {
+  font-size: clamp(40px, 7vw, 88px);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.title span {
+  background: linear-gradient(120deg, var(--c-orange), var(--c-gold));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.lead {
+  margin-top: 22px;
+  max-width: 560px;
+  font-size: clamp(16px, 1.8vw, 19px);
+  color: rgba(45, 27, 0, 0.72);
+}
+
+/* ---------- Карта + табло ---------- */
+.mapSection {
+  margin-top: 60px;
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.mapBox {
+  position: relative;
+  height: min(64vh, 540px);
+  border-radius: 32px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.7), transparent 60%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(255, 224, 178, 0.4));
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 34px 90px rgba(120, 50, 0, 0.18);
+}
+
+.mapBadge {
+  position: absolute;
+  left: 20px;
+  top: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(45, 27, 0, 0.85);
+  background: rgba(255, 255, 255, 0.68);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.live {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 12px rgba(34, 197, 94, 0.9);
+  animation: blink 1.6s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+/* ---------- Табло ---------- */
+.timerPanel {
+  display: flex;
+  flex-direction: column;
+  padding: 30px 28px;
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.28);
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 34px 90px rgba(120, 50, 0, 0.16);
+}
+
+.timerLabel {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(45, 27, 0, 0.5);
+}
+
+/* Размер цифр упирается в ширину колонки, поэтому высоту канваса
+   ограничиваем — иначе вокруг табло остаётся пустое поле. */
+.timerCanvas {
+  flex: 1;
+  min-height: 150px;
+  max-height: 210px;
+  margin: 8px -8px 0;
+}
+
+.timerUnits {
+  display: flex;
+  justify-content: space-around;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(45, 27, 0, 0.42);
+}
+
+.timerNote {
+  margin-top: auto;
+  padding-top: 18px;
+  font-size: 14px;
+  color: rgba(45, 27, 0, 0.7);
+}
+
+/* ---------- Этапы ---------- */
+.stagesSection {
+  margin-top: 110px;
+}
+
+.stagesHead {
+  max-width: 620px;
+}
+
+.sectionTitle {
+  font-size: clamp(30px, 4.4vw, 52px);
+  line-height: 1.04;
+}
+
+.sectionLead {
+  margin-top: 14px;
+  font-size: 16px;
+  color: rgba(45, 27, 0, 0.7);
+}
+
+/**
+ * Колонки заданы явно по брейкпоинтам, а не через auto-fit: при auto-fit
+ * пятый этап срывался на вторую строку и вставал вплотную под четвёртым.
+ * Между строками отступ заметно больше, чем между колонками.
+ */
+.stages {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 34px 20px;
+  perspective: 1000px;
+}
+
+.stage {
+  position: relative;
+  padding: 28px 24px 26px;
+  border-radius: 26px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  transition: transform 0.45s var(--ease-out), box-shadow 0.45s var(--ease-out);
+}
+
+.stage:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 30px 70px rgba(150, 70, 0, 0.2);
+}
+
+.stage h3 {
+  margin-top: 18px;
+  font-size: 18px;
+}
+
+.stage p {
+  margin-top: 10px;
+  font-size: 14.5px;
+  color: rgba(45, 27, 0, 0.7);
+}
+
+.stageIndex {
+  position: absolute;
+  right: 14px;
+  top: 8px;
+  font-family: 'Unbounded', sans-serif;
+  font-size: 44px;
+  font-weight: 900;
+  color: rgba(255, 107, 53, 0.14);
+}
+
+/* ---------- CSS-кубик ---------- */
+.cube {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  transform-style: preserve-3d;
+  animation: spinCube 9s linear infinite;
+}
+
+.stage:hover .cube {
+  animation-duration: 2.6s;
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  font-weight: 800;
+  border-radius: 12px;
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.9), rgba(255, 224, 178, 0.85));
+  border: 1px solid rgba(255, 107, 53, 0.28);
+  box-shadow: inset 0 0 20px rgba(255, 183, 94, 0.35);
+}
+
+.face[data-face='front'] {
+  transform: translateZ(26px);
+}
+
+.face[data-face='right'] {
+  transform: rotateY(90deg) translateZ(26px);
+}
+
+.face[data-face='top'] {
+  transform: rotateX(90deg) translateZ(26px);
+  font-family: 'Unbounded', sans-serif;
+  font-size: 20px;
+  color: var(--c-orange);
+}
+
+@keyframes spinCube {
+  from {
+    transform: rotateX(-20deg) rotateY(0deg);
+  }
+  to {
+    transform: rotateX(-20deg) rotateY(360deg);
+  }
+}
+
+/* ---------- Зоны ---------- */
+.zones {
+  margin-top: 110px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.zoneCard {
+  padding: 30px 26px;
+  border-radius: 26px;
+  display: grid;
+  gap: 10px;
+  transition: transform 0.45s var(--ease-out);
+}
+
+.zoneCard:hover {
+  transform: translateY(-8px);
+}
+
+.zoneCard h3 {
+  font-size: 19px;
+}
+
+.zoneCard p {
+  font-size: 15px;
+  color: rgba(45, 27, 0, 0.72);
+}
+
+.zoneCard strong {
+  margin-top: 6px;
+  font-family: 'Unbounded', sans-serif;
+  font-size: 24px;
+  background: linear-gradient(120deg, var(--c-orange), var(--c-gold));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+@media (max-width: 1180px) {
+  .stages {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 980px) {
+  .mapSection {
+    grid-template-columns: 1fr;
+  }
+
+  .mapBox {
+    height: 46vh;
+  }
+
+  .timerCanvas {
+    min-height: 150px;
+  }
+}
+
+@media (max-width: 720px) {
+  .stages {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .stages {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,142 @@
+.footer {
+  position: relative;
+  z-index: 2;
+  margin-top: 40px;
+  padding-top: 160px;
+  color: #fff6e8;
+  /* Стопы в пикселях, а не в процентах: высота футера гуляет от вёрстки
+     колонок, а зона волн всегда ровно 160px. Оранжевым остаётся только она,
+     дальше идёт тёмный фон — на светло-оранжевом текст давал контраст ~2.4:1. */
+  background: linear-gradient(
+    180deg,
+    #ff8340 0px,
+    #c33f06 58px,
+    #2d1b00 160px,
+    #180e00 100%
+  );
+  overflow: hidden;
+}
+
+/* ---------- Волны сока ---------- */
+.waves {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 160px;
+  pointer-events: none;
+}
+
+.waves svg {
+  position: absolute;
+  top: 0;
+  left: -25%;
+  width: 150%;
+  height: 100%;
+}
+
+/* Цвет гребней задан в Footer.jsx через SVG-градиенты */
+.wave0 path {
+  opacity: 0.55;
+}
+.wave1 path {
+  opacity: 0.7;
+}
+
+.wave0 {
+  animation: drift 13s ease-in-out infinite alternate;
+}
+.wave1 {
+  animation: drift 9s ease-in-out infinite alternate-reverse;
+  top: 10px;
+}
+.wave2 {
+  animation: drift 6.5s ease-in-out infinite alternate;
+  top: 22px;
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(-4%) scaleY(0.92);
+  }
+  to {
+    transform: translateX(4%) scaleY(1.08);
+  }
+}
+
+/* ---------- Контент ---------- */
+.inner {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+  justify-content: space-between;
+  padding-bottom: 48px;
+}
+
+.brandCol {
+  max-width: 340px;
+  display: grid;
+  gap: 14px;
+}
+
+.brandCol p {
+  font-size: 15px;
+  color: rgba(255, 240, 220, 0.78);
+}
+
+.logo {
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: 0.04em;
+}
+
+.logo span {
+  margin-left: 6px;
+  color: #ffe9a8;
+}
+
+.cols {
+  display: flex;
+  gap: 64px;
+  flex-wrap: wrap;
+}
+
+.cols > div {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.cols h4 {
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--c-gold);
+  margin-bottom: 4px;
+}
+
+.cols a {
+  font-size: 15px;
+  font-weight: 600;
+  color: rgba(255, 246, 232, 0.92);
+  transition: color 0.25s, transform 0.25s var(--ease-out);
+}
+
+.cols a:hover {
+  color: #fff;
+  transform: translateX(3px);
+}
+
+.bottom {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 20px 0 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 13px;
+  color: rgba(255, 240, 220, 0.62);
+}

@@ -1,0 +1,342 @@
+.page {
+  position: relative;
+}
+
+/* Контент лежит поверх фиксированного канваса */
+.content {
+  position: relative;
+  z-index: 1;
+  /* «резинка» на границах страницы; канваса не касается — он вне .content */
+  transform: translate3d(0, var(--rubber-y), 0);
+}
+
+/* ---------- HERO ---------- */
+.heroScroll {
+  height: 260vh; /* «длина» анимации отъезда бутылки */
+  position: relative;
+}
+
+.heroSticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.heroInner {
+  display: flex;
+  align-items: center;
+  padding-top: var(--nav-h);
+}
+
+.heroText {
+  max-width: 620px;
+}
+
+.title {
+  font-size: clamp(48px, 9vw, 128px);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  margin-bottom: 32px;
+}
+
+.titleRow {
+  position: relative;
+  display: block;
+  padding-bottom: 0.06em;
+  /* overflow: hidden здесь намеренно нет: он обрезал бы размытую
+     копию текста, из которой сделано свечение */
+}
+
+/* Текст-маска с градиентом */
+.titleLine,
+.titleGlow {
+  display: block;
+  background: linear-gradient(100deg, #fff8e6 0%, var(--c-gold) 42%, var(--c-orange) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.titleLine {
+  position: relative;
+  filter: drop-shadow(0 6px 24px rgba(180, 70, 0, 0.35));
+}
+
+/* Размытая копия под текстом — то самое свечение */
+.titleGlow {
+  position: absolute;
+  inset: 0;
+  filter: blur(26px);
+  opacity: 0.85;
+  transform: translateZ(0);
+  pointer-events: none;
+}
+
+/* Стеклянный блок с подзаголовком */
+.glassCard {
+  display: inline-block;
+  padding: 26px 32px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.1);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 24px 60px rgba(120, 50, 0, 0.18);
+  pointer-events: auto;
+}
+
+.subtitle {
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(20px, 2.4vw, 28px);
+  font-weight: 600;
+  color: #fffaf0;
+  text-shadow: 0 2px 18px rgba(140, 60, 0, 0.45);
+}
+
+.subtext {
+  margin-top: 10px;
+  max-width: 420px;
+  font-size: 16px;
+  color: rgba(255, 250, 240, 0.85);
+  text-shadow: 0 1px 12px rgba(140, 60, 0, 0.35);
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 30px;
+}
+
+/* ---------- Кнопки ---------- */
+.primaryBtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 34px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 16px;
+  color: #fff;
+  background: linear-gradient(120deg, var(--c-orange), #ff9a3c);
+  box-shadow: 0 14px 34px rgba(255, 107, 53, 0.45);
+  overflow: hidden;
+  transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
+}
+
+.primaryBtn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 46px rgba(255, 107, 53, 0.6), var(--glow-gold);
+}
+
+.btnGlow {
+  position: absolute;
+  inset: -40%;
+  background: radial-gradient(circle at 30% 50%, rgba(255, 215, 0, 0.9), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.primaryBtn:hover .btnGlow {
+  opacity: 0.55;
+  animation: sweep 1.6s linear infinite;
+}
+
+@keyframes sweep {
+  0% {
+    transform: translateX(-30%);
+  }
+  100% {
+    transform: translateX(30%);
+  }
+}
+
+.ghostBtn {
+  display: inline-flex;
+  align-items: center;
+  padding: 16px 30px;
+  border-radius: 999px;
+  font-weight: 700;
+  color: #fffaf0;
+  background: rgba(255, 255, 255, 0.12);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  transition: background 0.35s, transform 0.35s var(--ease-out);
+}
+
+.ghostBtn:hover {
+  background: rgba(255, 255, 255, 0.24);
+  transform: translateY(-3px);
+}
+
+/* ---------- Подсказка скролла (трубочка) ---------- */
+.scrollHint {
+  position: absolute;
+  left: 50%;
+  bottom: 34px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 250, 240, 0.9);
+  text-shadow: 0 1px 10px rgba(140, 60, 0, 0.4);
+}
+
+.straw {
+  width: 10px;
+  height: 46px;
+  border-radius: 999px;
+  background: repeating-linear-gradient(
+    45deg,
+    var(--c-orange) 0 6px,
+    #fff6e5 6px 12px
+  );
+  box-shadow: 0 0 18px rgba(255, 107, 53, 0.6);
+  animation: sip 2.2s ease-in-out infinite;
+}
+
+@keyframes sip {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translateY(10px);
+    opacity: 1;
+  }
+}
+
+/* ---------- Секции контента ---------- */
+.eyebrow {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--c-orange);
+  margin-bottom: 14px;
+}
+
+.sectionTitle {
+  font-size: clamp(32px, 5vw, 62px);
+  line-height: 1.02;
+  color: var(--c-text);
+}
+
+.features {
+  padding: 140px 0 40px;
+}
+
+.featureGrid {
+  margin-top: 56px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 22px;
+}
+
+.featureCard {
+  padding: 34px 30px;
+  border-radius: 26px;
+  transition: transform 0.45s var(--ease-out), box-shadow 0.45s var(--ease-out);
+}
+
+.featureCard:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 30px 70px rgba(150, 70, 0, 0.24);
+}
+
+.featureIcon {
+  display: block;
+  font-size: 34px;
+  margin-bottom: 18px;
+}
+
+.featureCard h3 {
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.featureCard p {
+  color: rgba(45, 27, 0, 0.75);
+  font-size: 15px;
+}
+
+/* ---------- Цифры ---------- */
+.stats {
+  padding: 90px 0;
+}
+
+.statsInner {
+  border-radius: 30px;
+  padding: 46px 40px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 32px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stat strong {
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 1;
+  background: linear-gradient(120deg, var(--c-orange), var(--c-gold));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.stat span {
+  font-size: 14px;
+  color: rgba(45, 27, 0, 0.7);
+  max-width: 180px;
+}
+
+/* ---------- CTA ---------- */
+.cta {
+  padding: 60px 0 180px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.ctaText {
+  max-width: 480px;
+  color: rgba(45, 27, 0, 0.75);
+}
+
+@media (max-width: 900px) {
+  .heroScroll {
+    height: 220vh;
+  }
+
+  .heroInner {
+    padding-top: calc(var(--nav-h) + 12px);
+  }
+
+  .subtext {
+    display: none;
+  }
+
+  .features {
+    padding-top: 90px;
+  }
+}

@@ -1,0 +1,316 @@
+/**
+ * Единственная тёмная страница сайта. На чёрно-шоколадном фоне светящиеся
+ * сферы читаются как витражи — на кремовом фоне тот же bloom выглядел бы
+ * грязным пятном.
+ */
+.page {
+  position: relative;
+  padding-top: calc(var(--nav-h) + 90px);
+  padding-bottom: 140px;
+  min-height: 100vh;
+  color: #fff3e0;
+  /* см. комментарий в Products.module.css — transform сломал бы fixed-фон */
+  top: var(--rubber-y);
+}
+
+.aura {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(55vw 45vw at 50% 42%, rgba(255, 140, 26, 0.22), transparent 62%),
+    radial-gradient(40vw 40vw at 88% 8%, rgba(155, 93, 229, 0.22), transparent 60%),
+    linear-gradient(170deg, #2d1b00 0%, #150c00 55%, #241500 100%);
+  pointer-events: none;
+}
+
+.head {
+  max-width: 780px;
+}
+
+.eyebrow {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 215, 0, 0.85);
+  margin-bottom: 14px;
+}
+
+.title {
+  font-size: clamp(44px, 8vw, 96px);
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+  color: #fff8ec;
+}
+
+.title span {
+  background: linear-gradient(120deg, var(--c-gold), #ff8c1a 60%, #9b5de5);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.lead {
+  margin-top: 22px;
+  max-width: 560px;
+  font-size: clamp(16px, 1.8vw, 19px);
+  color: rgba(255, 243, 224, 0.72);
+}
+
+/* ---------- Сцена ---------- */
+.stage {
+  position: relative;
+  margin-top: 40px;
+}
+
+.canvas {
+  position: relative;
+  height: min(58vh, 460px);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  color: rgba(255, 243, 224, 0.8);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition: color 0.3s, border-color 0.3s, background 0.3s, transform 0.35s var(--ease-out);
+}
+
+.chip:hover,
+.chipActive {
+  color: #fff;
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--c) 60%, transparent);
+  background: color-mix(in srgb, var(--c) 16%, transparent);
+}
+
+.chipDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 12px var(--c);
+}
+
+/* ---------- Панель описания ---------- */
+.panelWrap {
+  margin-top: 26px;
+  min-height: 210px;
+}
+
+.panel {
+  padding: 30px 34px;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.07);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.panelHead {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  border-radius: 20px;
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 800;
+  font-size: 18px;
+  color: #1a0f00;
+  background: var(--c);
+  box-shadow: 0 0 40px color-mix(in srgb, var(--c) 60%, transparent);
+}
+
+.panelHead h3 {
+  font-size: 26px;
+  color: #fff8ec;
+}
+
+.claim {
+  margin-top: 4px;
+  font-size: 14px;
+  color: rgba(255, 243, 224, 0.65);
+}
+
+.panelValue {
+  margin-left: auto;
+  text-align: right;
+  display: grid;
+  gap: 4px;
+}
+
+.panelValue strong {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 34px;
+  color: var(--c);
+}
+
+.panelValue span {
+  font-size: 12px;
+  max-width: 220px;
+  color: rgba(255, 243, 224, 0.5);
+}
+
+.panelText {
+  margin-top: 18px;
+  max-width: 720px;
+  font-size: 16px;
+  color: rgba(255, 243, 224, 0.82);
+}
+
+.idle {
+  font-size: 16px;
+  color: rgba(255, 243, 224, 0.55);
+}
+
+/* ---------- Диаграмма ---------- */
+.chartSection {
+  margin-top: 130px;
+}
+
+.chartHead {
+  max-width: 640px;
+}
+
+.sectionTitle {
+  font-size: clamp(30px, 4.4vw, 52px);
+  line-height: 1.04;
+  color: #fff8ec;
+}
+
+.sectionLead {
+  margin-top: 16px;
+  font-size: 16px;
+  color: rgba(255, 243, 224, 0.68);
+}
+
+.chartCanvas {
+  height: min(56vh, 440px);
+  margin-top: 20px;
+}
+
+.legend {
+  margin-top: 10px;
+  display: grid;
+  gap: 12px;
+  max-width: 720px;
+}
+
+.legendRow {
+  display: grid;
+  grid-template-columns: 12px 130px 1fr 56px;
+  align-items: center;
+  gap: 14px;
+}
+
+.legendDot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.legendLabel {
+  font-size: 15px;
+  color: rgba(255, 243, 224, 0.8);
+}
+
+.legendBar {
+  display: block;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.legendBar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+
+.legendValue {
+  text-align: right;
+  font-family: 'Unbounded', sans-serif;
+  font-size: 15px;
+  color: #fff8ec;
+}
+
+/* ---------- Факты ---------- */
+.facts {
+  margin-top: 120px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 22px;
+}
+
+.factCard {
+  padding: 32px 28px;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: transform 0.45s var(--ease-out), border-color 0.45s;
+}
+
+.factCard:hover {
+  transform: translateY(-8px);
+  border-color: rgba(255, 215, 0, 0.4);
+}
+
+.factCard h3 {
+  font-size: 20px;
+  color: #fff8ec;
+  margin-bottom: 12px;
+}
+
+.factCard p {
+  font-size: 15px;
+  color: rgba(255, 243, 224, 0.7);
+}
+
+@media (max-width: 760px) {
+  .canvas {
+    height: 44vh;
+  }
+
+  .panelHead {
+    gap: 14px;
+  }
+
+  .panelValue {
+    margin-left: 0;
+    text-align: left;
+  }
+
+  .legendRow {
+    grid-template-columns: 12px 100px 1fr 48px;
+  }
+}
