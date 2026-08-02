@@ -5,6 +5,13 @@
   display: grid;
   place-items: center;
   background: linear-gradient(160deg, #fff3e0 0%, #ffd39a 100%);
+  opacity: 1;
+  transition: opacity 0.7s var(--ease-out);
+}
+
+.hiding {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .inner {

@@ -4,20 +4,25 @@ import { Route, Routes } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Preloader from './components/Preloader'
-import RippleTransition from './components/RippleTransition'
 import PageFallback from './components/PageFallback'
 import Home from './pages/Home'
 
 import { useSmoothScroll, useScrollReset } from './lib/useSmoothScroll'
 import { usePointerTracking } from './lib/usePointer'
 import { initSound } from './lib/sound'
+import { ROUTE_LOADERS } from './lib/routes'
 
-/* Главная грузится сразу, остальные страницы — отдельными чанками. */
-const Products = lazy(() => import('./pages/Products'))
-const Benefits = lazy(() => import('./pages/Benefits'))
-const About = lazy(() => import('./pages/About'))
-const Delivery = lazy(() => import('./pages/Delivery'))
+/* Главная грузится сразу, остальные страницы — отдельными чанками.
+   Загрузчики вынесены в routes.js, чтобы меню могло их предзагружать. */
+const Products = lazy(ROUTE_LOADERS['/products'])
+const Benefits = lazy(ROUTE_LOADERS['/benefits'])
+const About = lazy(ROUTE_LOADERS['/about'])
+const Delivery = lazy(ROUTE_LOADERS['/delivery'])
 const NotFound = lazy(() => import('./pages/NotFound'))
+
+/* Волна перехода тоже лениво: она рисуется на three.js, а на первом экране
+   не нужна — статический импорт затаскивал весь движок в стартовый чанк. */
+const RippleTransition = lazy(() => import('./components/RippleTransition'))
 
 export default function App() {
   useSmoothScroll()
@@ -47,7 +52,10 @@ export default function App() {
       </main>
 
       <Footer />
-      <RippleTransition />
+
+      <Suspense fallback={null}>
+        <RippleTransition />
+      </Suspense>
     </>
   )
 }

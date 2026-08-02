@@ -1,15 +1,17 @@
-import { useLayoutEffect, useRef } from 'react'
+import { Suspense, lazy, useLayoutEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
-import SceneCanvas from '../three/SceneCanvas'
-import HeroScene from '../three/HeroScene'
 import { scrollState } from '../lib/state'
 import { play } from '../lib/sound'
 import styles from './Home.module.css'
 
 gsap.registerPlugin(ScrollTrigger)
+
+/* three.js + r3f + postprocessing грузятся отдельным чанком: текст первого
+   экрана не должен ждать три четверти мегабайта 3D-движка. */
+const HeroCanvas = lazy(() => import('../three/HeroCanvas'))
 
 const FEATURES = [
   {
@@ -129,7 +131,14 @@ export default function Home() {
 
   return (
     <div className={styles.page} ref={root}>
-      <SceneCanvas>{(preset) => <HeroScene preset={preset} />}</SceneCanvas>
+      {/* Подложка того же градиента, что рисует сцена: пока 3D-чанк летит по
+          сети, светлый текст hero уже лежит на оранжевом, а не на кремовом
+          фоне страницы. Канвас непрозрачный и перекроет её, когда появится. */}
+      <div className={styles.heroFallback} aria-hidden="true" />
+
+      <Suspense fallback={null}>
+        <HeroCanvas />
+      </Suspense>
 
       <div className={styles.content}>
         {/* Высокий блок задаёт «длину» анимации отъезда бутылки */}

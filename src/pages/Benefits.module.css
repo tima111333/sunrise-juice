@@ -24,7 +24,9 @@
   pointer-events: none;
 }
 
-.head {
+/* Ограничиваем текст внутри, а не сам .head: max-width на элементе
+   с классом .container центрировал бы блок — см. Products.module.css */
+.head .title {
   max-width: 780px;
 }
 
@@ -195,7 +197,8 @@
   margin-top: 130px;
 }
 
-.chartHead {
+.chartHead .sectionTitle,
+.chartHead .sectionLead {
   max-width: 640px;
 }
 
@@ -220,10 +223,11 @@
   margin-top: 10px;
   display: grid;
   gap: 12px;
-  max-width: 720px;
 }
 
+/* ширину держит строка, а не контейнер — иначе легенда центрировалась бы */
 .legendRow {
+  max-width: 720px;
   display: grid;
   grid-template-columns: 12px 130px 1fr 56px;
   align-items: center;

@@ -23,7 +23,9 @@
   pointer-events: none;
 }
 
-.head {
+/* Ограничиваем текст внутри, а не сам .head: max-width на элементе
+   с классом .container центрировал бы блок — см. Products.module.css */
+.head .title {
   max-width: 820px;
 }
 

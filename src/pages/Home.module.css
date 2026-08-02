@@ -2,6 +2,17 @@
   position: relative;
 }
 
+/* Заглушка под 3D-фон, повторяет градиент сцены #FFD700 → #FF6B35 */
+.heroFallback {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(60vw 50vw at 50% 62%, rgba(255, 241, 184, 0.55), transparent 60%),
+    linear-gradient(180deg, #ffd700 0%, #ff8b3d 55%, #ff6b35 100%);
+  pointer-events: none;
+}
+
 /* Контент лежит поверх фиксированного канваса */
 .content {
   position: relative;

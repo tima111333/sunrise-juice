@@ -1,9 +1,11 @@
-import { useEffect, useState } from 'react'
+import { Suspense, lazy, useEffect, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
-import { AnimatePresence, motion } from 'framer-motion'
 import { toggleSound } from '../lib/sound'
 import { useSoundEnabled } from '../lib/useSound'
+import { prefetchRoute } from '../lib/routes'
 import styles from './Navbar.module.css'
+
+const MobileMenu = lazy(() => import('./MobileMenu'))
 
 const LINKS = [
   { to: '/', label: 'Главная' },
@@ -16,6 +18,8 @@ const LINKS = [
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  /* Чанк меню подтягиваем при первом открытии, а не при загрузке страницы. */
+  const [menuLoaded, setMenuLoaded] = useState(false)
   const { pathname } = useLocation()
   const soundOn = useSoundEnabled()
 
@@ -65,6 +69,10 @@ export function Navbar() {
               <NavLink
                 to={link.to}
                 end={link.to === '/'}
+                /* пока курсор идёт от ссылки до клика, чанк страницы
+                   обычно успевает догрузиться — переход кажется мгновенным */
+                onPointerEnter={() => prefetchRoute(link.to)}
+                onFocus={() => prefetchRoute(link.to)}
                 className={({ isActive }) =>
                   `${styles.link} ${isActive ? styles.active : ''}`
                 }
@@ -92,7 +100,11 @@ export function Navbar() {
 
         <button
           className={`${styles.burger} ${open ? styles.burgerOpen : ''}`}
-          onClick={() => setOpen((v) => !v)}
+          onClick={() => {
+            setMenuLoaded(true)
+            setOpen((v) => !v)
+          }}
+          onPointerEnter={() => setMenuLoaded(true)}
           aria-expanded={open}
           aria-label={open ? 'Закрыть меню' : 'Открыть меню'}
         >
@@ -102,38 +114,11 @@ export function Navbar() {
         </button>
       </nav>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            className={styles.mobile}
-            initial={{ opacity: 0, y: -18 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -18 }}
-            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <ul>
-              {LINKS.map((link, i) => (
-                <motion.li
-                  key={link.to}
-                  initial={{ opacity: 0, x: -24 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.05 + i * 0.06, duration: 0.4 }}
-                >
-                  <NavLink
-                    to={link.to}
-                    end={link.to === '/'}
-                    className={({ isActive }) =>
-                      `${styles.mobileLink} ${isActive ? styles.active : ''}`
-                    }
-                  >
-                    {link.label}
-                  </NavLink>
-                </motion.li>
-              ))}
-            </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {menuLoaded && (
+        <Suspense fallback={null}>
+          <MobileMenu open={open} links={LINKS} />
+        </Suspense>
+      )}
     </header>
   )
 }

@@ -1,57 +1,70 @@
 import { useEffect, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
-import { useProgress } from '@react-three/drei'
 import styles from './Preloader.module.css'
 
-const MIN_DURATION = 900
+/* Ровно столько, чтобы заставка не мигала на быстрых машинах.
+   Раньше было 900 мс — полсекунды пустого ожидания на ровном месте. */
+const MIN_DURATION = 450
 
 /**
- * Заставка на время подготовки первой сцены.
- * Ждём и загрузчик three (useProgress), и шрифты, и минимальные 0.9 с —
- * иначе на быстрых машинах экран мигает.
+ * Заставка на время подготовки первого экрана: ждём шрифты и минимальные
+ * пол-секунды, иначе на быстрых машинах она просто мигает.
+ *
+ * Раньше прогресс брался из useProgress() drei — но ассетов, которые он
+ * считает, в проекте нет (всё процедурное), зато этот импорт затаскивал
+ * весь three.js в стартовый чанк. Теперь полоса идёт по времени.
+ *
+ * Исчезновение — на CSS-переходе, а не на framer-motion: заставка рисуется
+ * первой, и тащить ради одного фейда 88 КБ библиотеки на критический путь
+ * было бы расточительно.
  */
+const FADE_MS = 700
+
 export function Preloader() {
-  const { active, progress } = useProgress()
   const [done, setDone] = useState(false)
   const [ready, setReady] = useState(false)
+  const [progress, setProgress] = useState(8)
 
   useEffect(() => {
     const started = performance.now()
     const fonts = document.fonts?.ready ?? Promise.resolve()
 
-    Promise.all([fonts]).then(() => {
+    const tick = setInterval(() => {
+      const elapsed = performance.now() - started
+      setProgress(Math.min(96, 8 + (elapsed / MIN_DURATION) * 88))
+    }, 60)
+
+    fonts.then(() => {
       const wait = Math.max(0, MIN_DURATION - (performance.now() - started))
       setTimeout(() => setReady(true), wait)
     })
+
+    return () => clearInterval(tick)
   }, [])
 
+  /* Сначала запускаем фейд классом, и только после него снимаем узел. */
   useEffect(() => {
-    if (ready && !active) setDone(true)
-  }, [ready, active])
+    if (!ready) return
+    const id = setTimeout(() => setDone(true), FADE_MS)
+    return () => clearTimeout(id)
+  }, [ready])
 
-  const shown = Math.round(Math.max(progress, ready ? 100 : progress))
+  if (done) return null
+
+  const shown = Math.round(ready ? 100 : progress)
 
   return (
-    <AnimatePresence>
-      {!done && (
-        <motion.div
-          className={styles.root}
-          initial={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } }}
-        >
-          <div className={styles.inner}>
-            <div className={styles.glass}>
-              <span className={styles.drop} aria-hidden="true" />
-            </div>
-            <p className={styles.brand}>SUNRISE JUICE</p>
-            <div className={styles.bar}>
-              <span style={{ transform: `scaleX(${shown / 100})` }} />
-            </div>
-            <p className={styles.pct}>{shown}%</p>
-          </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <div className={`${styles.root} ${ready ? styles.hiding : ''}`}>
+      <div className={styles.inner}>
+        <div className={styles.glass}>
+          <span className={styles.drop} aria-hidden="true" />
+        </div>
+        <p className={styles.brand}>SUNRISE JUICE</p>
+        <div className={styles.bar}>
+          <span style={{ transform: `scaleX(${shown / 100})` }} />
+        </div>
+        <p className={styles.pct}>{shown}%</p>
+      </div>
+    </div>
   )
 }
 

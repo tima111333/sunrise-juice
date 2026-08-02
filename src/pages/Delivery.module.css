@@ -22,7 +22,9 @@
   pointer-events: none;
 }
 
-.head {
+/* Ограничиваем текст внутри, а не сам .head: max-width на элементе
+   с классом .container центрировал бы блок — см. Products.module.css */
+.head .title {
   max-width: 800px;
 }
 
@@ -168,7 +170,8 @@
   margin-top: 110px;
 }
 
-.stagesHead {
+.stagesHead .sectionTitle,
+.stagesHead .sectionLead {
   max-width: 620px;
 }
 
@@ -292,10 +295,13 @@
   gap: 20px;
 }
 
+/* Колонка + auto-отступ у цены: описания разной длины, и без этого
+   цена в средней карточке съезжала вниз относительно соседних. */
 .zoneCard {
   padding: 30px 26px;
   border-radius: 26px;
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 10px;
   transition: transform 0.45s var(--ease-out);
 }
@@ -314,7 +320,8 @@
 }
 
 .zoneCard strong {
-  margin-top: 6px;
+  margin-top: auto;
+  padding-top: 6px;
   font-family: 'Unbounded', sans-serif;
   font-size: 24px;
   background: linear-gradient(120deg, var(--c-orange), var(--c-gold));

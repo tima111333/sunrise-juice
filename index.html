@@ -11,10 +11,24 @@
     <title>SUNRISE JUICE — Вкус, который пробуждает</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!--
+      Шрифты подключены неблокирующе: обычный rel="stylesheet" задерживает
+      первую отрисовку на время похода к Google Fonts. Здесь стиль грузится
+      как preload и превращается в таблицу стилей уже после загрузки,
+      а display=swap показывает текст системным шрифтом, не дожидаясь файлов.
+    -->
     <link
+      rel="preload"
+      as="style"
       href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Unbounded:wght@600;800;900&display=swap"
-      rel="stylesheet"
+      onload="this.onload=null;this.rel='stylesheet'"
     />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Unbounded:wght@600;800;900&display=swap"
+      />
+    </noscript>
   </head>
   <body>
     <div id="root"></div>
