@@ -61,12 +61,24 @@ export default function About() {
         },
       })
 
+      /* Горизонтально колонка въезжает целиком: раньше каждый шаг ехал по X
+         со своей задержкой, и линия таймлайна на время анимации ломалась
+         на изломы — сегменты стояли на разных x. */
+      gsap.from(`.${styles.storyCol}`, {
+        x: -40,
+        duration: 0.9,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: split.current, start: 'top 78%', once: true },
+      })
+
       gsap.utils.toArray(`.${styles.step}`).forEach((el, i) => {
         gsap.from(el, {
           opacity: 0,
-          x: -50,
-          duration: 0.85,
-          ease: 'power3.out',
+          duration: 0.7,
+          ease: 'power2.out',
+          /* иначе инлайновая непрозрачность от GSAP перебьёт .stepActive
+             и подсветка активного шага работать не будет */
+          clearProps: 'opacity',
           scrollTrigger: { trigger: el, start: 'top 88%', once: true },
         })
 
