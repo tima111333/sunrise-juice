@@ -6,6 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import SceneCanvas from '../three/SceneCanvas'
 import HeroScene from '../three/HeroScene'
 import { scrollState } from '../lib/state'
+import { play } from '../lib/sound'
 import styles from './Home.module.css'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -160,7 +161,11 @@ export default function Home() {
                 </div>
 
                 <div className={styles.heroActions}>
-                  <Link to="/products" className={styles.primaryBtn}>
+                  <Link
+                    to="/products"
+                    className={styles.primaryBtn}
+                    onPointerEnter={() => play('bubble', { pitch: 1.3 })}
+                  >
                     Попробовать
                     <span className={styles.btnGlow} aria-hidden="true" />
                   </Link>
@@ -223,7 +228,11 @@ export default function Home() {
           <p className={styles.ctaText}>
             Соберите свой набор из шести вкусов — привезём завтра к 8:00.
           </p>
-          <Link to="/products" className={styles.primaryBtn}>
+          <Link
+            to="/products"
+            className={styles.primaryBtn}
+            onPointerEnter={() => play('bubble', { pitch: 1.1 })}
+          >
             Смотреть соки
             <span className={styles.btnGlow} aria-hidden="true" />
           </Link>

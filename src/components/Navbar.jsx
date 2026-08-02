@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
+import { toggleSound } from '../lib/sound'
+import { useSoundEnabled } from '../lib/useSound'
 import styles from './Navbar.module.css'
 
 const LINKS = [
@@ -15,6 +17,7 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
+  const soundOn = useSoundEnabled()
 
   useEffect(() => setOpen(false), [pathname])
 
@@ -72,6 +75,20 @@ export function Navbar() {
             </li>
           ))}
         </ul>
+
+        <button
+          className={`${styles.sound} ${soundOn ? styles.soundOn : ''}`}
+          onClick={toggleSound}
+          aria-pressed={soundOn}
+          aria-label={soundOn ? 'Выключить звук' : 'Включить звук'}
+          title={soundOn ? 'Выключить звук' : 'Включить звук'}
+        >
+          <span className={styles.speaker} aria-hidden="true" />
+          <span className={styles.waves} aria-hidden="true">
+            <i />
+            <i />
+          </span>
+        </button>
 
         <button
           className={`${styles.burger} ${open ? styles.burgerOpen : ''}`}

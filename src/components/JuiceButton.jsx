@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { play } from '../lib/sound'
 import styles from './JuiceButton.module.css'
 
 /**
@@ -24,9 +25,16 @@ export function JuiceButton({ children, count = 12, onClick, ...props }) {
   return (
     <button
       className={styles.btn}
-      onPointerEnter={() => setHovered(true)}
+      onPointerEnter={() => {
+        setHovered(true)
+        play('bubble', { pitch: 1.4, length: 0.12 })
+      }}
       onPointerLeave={() => setHovered(false)}
-      onClick={onClick}
+      onClick={(e) => {
+        // капли летят — и одновременно слышно, как наливают
+        play('pour', { length: 0.8 })
+        onClick?.(e)
+      }}
       {...props}
     >
       <span className={styles.label}>{children}</span>

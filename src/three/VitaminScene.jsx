@@ -5,6 +5,7 @@ import { Environment, Lightformer } from '@react-three/drei'
 import { EffectComposer, Bloom, Vignette } from '@react-three/postprocessing'
 import { VITAMINS } from '../data/vitamins'
 import { pointerState, damp } from '../lib/state'
+import { play } from '../lib/sound'
 
 /**
  * Одна витаминная сфера: стеклянная оболочка, светящееся ядро и кольцо-орбита.
@@ -66,6 +67,8 @@ function VitaminOrb({ vitamin, index, active, dimmed, onHover }) {
       ref={group}
       onPointerOver={(e) => {
         e.stopPropagation()
+        // тон падает слева направо: четыре сферы звучат как один аккорд
+        play('ding', { pitch: 1.25 - index * 0.15 })
         onHover(vitamin.id)
       }}
       onPointerOut={() => onHover(null)}

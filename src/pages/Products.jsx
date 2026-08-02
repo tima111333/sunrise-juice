@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 import BottleShowcase from '../three/BottleShowcase'
 import JuiceButton from '../components/JuiceButton'
+import { play } from '../lib/sound'
 import { JUICES } from '../data/juices'
 import styles from './Products.module.css'
 
@@ -30,7 +31,7 @@ function useSpinWindow(hovered) {
   return active
 }
 
-function JuiceCard({ juice, onOpen }) {
+function JuiceCard({ juice, index, onOpen }) {
   const [hovered, setHovered] = useState(false)
   const active = useSpinWindow(hovered)
 
@@ -38,9 +39,16 @@ function JuiceCard({ juice, onOpen }) {
     <article
       className={styles.card}
       style={{ '--accent': juice.juice, '--glow': juice.glow }}
-      onPointerEnter={() => setHovered(true)}
+      onPointerEnter={() => {
+        setHovered(true)
+        // у каждого вкуса своя высота пузыря — сетка звучит как гамма
+        play('bubble', { pitch: 0.8 + index * 0.12 })
+      }}
       onPointerLeave={() => setHovered(false)}
-      onClick={() => onOpen(juice)}
+      onClick={() => {
+        play('pour', { length: 0.55 })
+        onOpen(juice)
+      }}
     >
       <div className={styles.cardGlow} aria-hidden="true" />
 
@@ -194,8 +202,8 @@ export default function Products() {
       </section>
 
       <section className={`container ${styles.grid}`}>
-        {JUICES.map((juice) => (
-          <JuiceCard key={juice.slug} juice={juice} onOpen={setSelected} />
+        {JUICES.map((juice, i) => (
+          <JuiceCard key={juice.slug} juice={juice} index={i} onOpen={setSelected} />
         ))}
       </section>
 

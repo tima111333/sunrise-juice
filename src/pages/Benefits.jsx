@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 import { VITAMINS, VITAMIN_C_CHART } from '../data/vitamins'
 import { uiProgress } from '../lib/state'
+import { play } from '../lib/sound'
 import styles from './Benefits.module.css'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -91,12 +92,16 @@ export default function Benefits() {
         </div>
 
         <div className={`container ${styles.chips}`}>
-          {VITAMINS.map((v) => (
+          {VITAMINS.map((v, i) => (
             <button
               key={v.id}
               className={`${styles.chip} ${activeId === v.id ? styles.chipActive : ''}`}
               style={{ '--c': v.color }}
-              onPointerEnter={() => setActiveId(v.id)}
+              onPointerEnter={() => {
+                // тот же тон, что и у соответствующей сферы
+                play('ding', { pitch: 1.25 - i * 0.15 })
+                setActiveId(v.id)
+              }}
               onPointerLeave={() => setActiveId(null)}
               onFocus={() => setActiveId(v.id)}
               onBlur={() => setActiveId(null)}

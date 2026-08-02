@@ -1,4 +1,4 @@
-import { Suspense, lazy } from 'react'
+import { Suspense, lazy, useEffect } from 'react'
 import { Route, Routes } from 'react-router-dom'
 
 import Navbar from './components/Navbar'
@@ -10,6 +10,7 @@ import Home from './pages/Home'
 
 import { useSmoothScroll, useScrollReset } from './lib/useSmoothScroll'
 import { usePointerTracking } from './lib/usePointer'
+import { initSound } from './lib/sound'
 
 /* Главная грузится сразу, остальные страницы — отдельными чанками. */
 const Products = lazy(() => import('./pages/Products'))
@@ -22,6 +23,10 @@ export default function App() {
   useSmoothScroll()
   useScrollReset()
   usePointerTracking()
+
+  /* Звук ждёт первого клика или нажатия клавиши — до этого браузер его
+     всё равно не пропустит, а «спящий» AudioContext потом даёт щелчки. */
+  useEffect(() => initSound(), [])
 
   return (
     <>

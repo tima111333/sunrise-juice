@@ -46,9 +46,20 @@
   color: var(--c-gold);
 }
 
-.dark .burger {
+.dark .burger,
+.dark .sound {
   background: rgba(255, 255, 255, 0.1);
   border-color: rgba(255, 255, 255, 0.22);
+}
+
+.dark .sound {
+  color: rgba(255, 243, 224, 0.6);
+}
+
+.dark .soundOn {
+  color: var(--c-gold);
+  border-color: rgba(255, 215, 0, 0.45);
+  box-shadow: 0 0 18px rgba(255, 215, 0, 0.25);
 }
 
 .dark .burger span {
@@ -70,9 +81,12 @@
   margin-inline: auto;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
+  gap: 10px;
 }
+
+/* Свободное место забирает ровно один auto-отступ: у ссылок на десктопе,
+   у кнопки звука в мобильной вёрстке (см. медиазапрос внизу). Два auto
+   одновременно поделили бы место пополам, и ссылки повисли бы в середине. */
 
 /* ---------- Логотип ---------- */
 .logo {
@@ -125,7 +139,7 @@
   align-items: center;
   gap: 4px;
   list-style: none;
-  margin: 0;
+  margin: 0 0 0 auto;
   padding: 0;
 }
 
@@ -181,6 +195,100 @@
   50% {
     box-shadow: 0 0 16px 4px rgba(255, 107, 53, 1), 0 0 34px 10px rgba(255, 215, 0, 0.65);
   }
+}
+
+/* ---------- Кнопка звука ---------- */
+.sound {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  color: rgba(45, 27, 0, 0.5);
+  background: rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  transition: color 0.3s, background 0.3s, transform 0.35s var(--ease-out);
+}
+
+.sound:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.soundOn {
+  color: var(--c-orange);
+  border-color: rgba(255, 107, 53, 0.45);
+  box-shadow: 0 0 18px rgba(255, 107, 53, 0.28);
+}
+
+/* динамик: прямоугольник + конус одним clip-path */
+.speaker {
+  position: absolute;
+  left: 12px;
+  width: 13px;
+  height: 15px;
+  background: currentColor;
+  clip-path: polygon(0% 32%, 30% 32%, 62% 6%, 62% 94%, 30% 68%, 0% 68%);
+}
+
+/* две дуги — правые половинки колец */
+.waves {
+  position: absolute;
+  left: 24px;
+  width: 14px;
+  height: 18px;
+}
+
+.waves i {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  border: 1.6px solid transparent;
+  border-right-color: currentColor;
+  border-radius: 50%;
+  opacity: 0;
+  transform: translateY(-50%) scale(0.6);
+  transition: opacity 0.3s var(--ease-out), transform 0.35s var(--ease-out);
+}
+
+.waves i:nth-child(1) {
+  width: 8px;
+  height: 8px;
+}
+
+.waves i:nth-child(2) {
+  width: 14px;
+  height: 14px;
+}
+
+.soundOn .waves i {
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
+}
+
+.soundOn .waves i:nth-child(2) {
+  transition-delay: 0.06s;
+}
+
+/* перечёркивание, когда звук выключен */
+.sound::after {
+  content: '';
+  position: absolute;
+  left: 9px;
+  right: 9px;
+  height: 1.8px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: rotate(-35deg) scaleX(1);
+  transform-origin: center;
+  transition: transform 0.35s var(--ease-out), opacity 0.3s;
+}
+
+.soundOn::after {
+  opacity: 0;
+  transform: rotate(-35deg) scaleX(0);
 }
 
 /* ---------- Бургер ---------- */
@@ -266,5 +374,9 @@
   }
   .burger {
     display: block;
+  }
+  /* ссылок больше нет — свободное место забирает кнопка звука */
+  .sound {
+    margin-left: auto;
   }
 }
