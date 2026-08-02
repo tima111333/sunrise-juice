@@ -262,14 +262,16 @@ export function cityMapTexture() {
     c.height = H
     const ctx = c.getContext('2d')
 
+    /* Подложка тёмная: на кремовой оранжевый маршрут, светящиеся точки и
+       фары грузовика полностью терялись — контраста почти не было. */
     const bg = ctx.createLinearGradient(0, 0, W, H)
-    bg.addColorStop(0, '#fff6e6')
-    bg.addColorStop(1, '#ffe4c0')
+    bg.addColorStop(0, '#3a2a18')
+    bg.addColorStop(1, '#241a0e')
     ctx.fillStyle = bg
     ctx.fillRect(0, 0, W, H)
 
     // кварталы
-    ctx.fillStyle = 'rgba(255,255,255,0.55)'
+    ctx.fillStyle = 'rgba(255, 218, 170, 0.09)'
     const rng = (seed) => {
       let s = seed
       return () => ((s = (s * 16807) % 2147483647) / 2147483647)
@@ -282,7 +284,7 @@ export function cityMapTexture() {
     }
 
     // сетка улиц
-    ctx.strokeStyle = 'rgba(255,140,66,0.16)'
+    ctx.strokeStyle = 'rgba(255, 170, 100, 0.16)'
     ctx.lineWidth = 2
     for (let x = 0; x <= W; x += 64) {
       ctx.beginPath()
@@ -298,7 +300,7 @@ export function cityMapTexture() {
     }
 
     // река
-    ctx.strokeStyle = 'rgba(120,190,220,0.5)'
+    ctx.strokeStyle = 'rgba(90, 160, 200, 0.45)'
     ctx.lineWidth = 34
     ctx.lineCap = 'round'
     ctx.beginPath()
@@ -307,7 +309,7 @@ export function cityMapTexture() {
     ctx.stroke()
 
     // кольцевая
-    ctx.strokeStyle = 'rgba(255,107,53,0.28)'
+    ctx.strokeStyle = 'rgba(255, 138, 66, 0.42)'
     ctx.lineWidth = 6
     ctx.beginPath()
     ctx.ellipse(W / 2, H / 2, W * 0.38, H * 0.38, 0, 0, Math.PI * 2)

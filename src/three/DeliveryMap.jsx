@@ -44,7 +44,7 @@ function Route({ curve }) {
         map={dash}
         emissiveMap={dash}
         emissive="#ff6b35"
-        emissiveIntensity={0.6}
+        emissiveIntensity={1.1}
         roughness={0.4}
         toneMapped={false}
       />
@@ -245,10 +245,10 @@ function Scene() {
         <planeGeometry args={[12.4, 7.8]} />
         <meshStandardMaterial map={map} roughness={0.9} />
       </mesh>
-      {/* борт «стола» */}
+      {/* борт «стола» — в тон тёмной подложке карты */}
       <mesh position={[0, -0.16, 0]}>
         <boxGeometry args={[12.4, 0.3, 7.8]} />
-        <meshStandardMaterial color="#ffd0a0" roughness={0.8} />
+        <meshStandardMaterial color="#1c1409" roughness={0.85} />
       </mesh>
 
       <City />
@@ -267,23 +267,25 @@ export function DeliveryMap() {
       gl={{ alpha: true, antialias: true, powerPreference: 'high-performance' }}
       camera={{ position: [0, 5.4, 6.6], fov: 40 }}
     >
-      <ambientLight intensity={0.75} />
+      {/* Света меньше, чем в остальных сценах: карта должна остаться тёмной,
+          иначе светящийся маршрут снова растворится в подложке. */}
+      <ambientLight intensity={0.45} />
       <directionalLight
         position={[4, 8, 5]}
-        intensity={2.2}
+        intensity={1.8}
         color="#fff3d6"
         castShadow
         shadow-mapSize={[1024, 1024]}
       />
-      <pointLight position={[-4, 3, -2]} intensity={14} color="#ff8c42" distance={16} />
+      <pointLight position={[-4, 3, -2]} intensity={18} color="#ff8c42" distance={16} />
 
       <Scene />
 
       <ContactShadows position={[0, -0.02, 0]} opacity={0.25} scale={14} blur={2.6} far={4} />
 
       <Environment resolution={96} frames={1}>
-        <color attach="background" args={['#ffe0b2']} />
-        <Lightformer intensity={2.6} position={[0, 6, 3]} scale={[10, 4, 1]} color="#fff6e0" />
+        <color attach="background" args={['#4a3520']} />
+        <Lightformer intensity={2.2} position={[0, 6, 3]} scale={[10, 4, 1]} color="#ffe6bd" />
       </Environment>
 
       <EffectComposer disableNormalPass multisampling={0}>

@@ -163,25 +163,49 @@ export default function Products() {
         .from(`.${styles.title}`, { opacity: 0, y: 44, duration: 0.9 }, '-=0.35')
         .from(`.${styles.lead}`, { opacity: 0, y: 26, duration: 0.8 }, '-=0.6')
 
-      /* Карточки выезжают волной: чем правее в ряду, тем позже.
-         Без rotateX — с общей перспективой сетки он на каждом кадре менял
-         видимую высоту карточек тем сильнее, чем дальше они от центра. */
-      gsap.from(`.${styles.card}`, {
-        y: 110,
-        opacity: 0,
-        scale: 0.96,
+      /**
+       * Появление разделено на два твина, и это принципиально.
+       * Вертикально сетка едет целиком, одним движением, — карточки на
+       * каждом кадре стоят на одном уровне. Волна «слева направо» сделана
+       * только прозрачностью. Раньше stagger двигал каждую карточку по Y со
+       * своей задержкой, и ряд разъезжался лесенкой на всё время анимации.
+       */
+      const cardsReveal = {
+        trigger: `.${styles.grid}`,
+        start: 'top 80%',
+        once: true,
+      }
+
+      gsap.from(`.${styles.grid}`, {
+        y: 80,
         duration: 1,
         ease: 'power3.out',
-        stagger: { each: 0.1, from: 'start' },
-        scrollTrigger: { trigger: `.${styles.grid}`, start: 'top 80%', once: true },
+        scrollTrigger: cardsReveal,
+      })
+
+      gsap.from(`.${styles.card}`, {
+        opacity: 0,
+        duration: 0.7,
+        ease: 'power2.out',
+        stagger: { each: 0.09, from: 'start' },
+        scrollTrigger: cardsReveal,
+      })
+
+      const stripReveal = { trigger: `.${styles.strip}`, start: 'top 85%', once: true }
+
+      gsap.from(`.${styles.strip}`, {
+        y: 50,
+        duration: 0.8,
+        ease: 'power3.out',
+        scrollTrigger: stripReveal,
       })
 
       gsap.from(`.${styles.strip} > *`, {
         opacity: 0,
-        y: 40,
-        duration: 0.8,
-        stagger: 0.12,
-        scrollTrigger: { trigger: `.${styles.strip}`, start: 'top 85%', once: true },
+        duration: 0.6,
+        stagger: 0.1,
+        ease: 'power2.out',
+        scrollTrigger: stripReveal,
       })
     }, root)
 

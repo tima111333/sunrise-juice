@@ -78,21 +78,30 @@ export default function About() {
         })
       })
 
-      gsap.from(`.${styles.valueCard}`, {
-        opacity: 0,
+      /* Вертикаль общая на всю сетку, волна — прозрачностью: иначе карточки
+         одного ряда весь полёт стоят на разной высоте. */
+      const valuesReveal = { trigger: `.${styles.values}`, start: 'top 82%', once: true }
+
+      gsap.from(`.${styles.values}`, {
         y: 70,
         duration: 0.9,
-        stagger: 0.12,
         ease: 'power3.out',
-        scrollTrigger: { trigger: `.${styles.values}`, start: 'top 82%', once: true },
+        scrollTrigger: valuesReveal,
+      })
+
+      gsap.from(`.${styles.valueCard}`, {
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.1,
+        ease: 'power2.out',
+        scrollTrigger: valuesReveal,
       })
 
       gsap.from(`.${styles.numberCell}`, {
         opacity: 0,
-        scale: 0.85,
-        duration: 0.8,
-        stagger: 0.1,
-        ease: 'back.out(1.6)',
+        duration: 0.7,
+        stagger: 0.09,
+        ease: 'power2.out',
         scrollTrigger: { trigger: `.${styles.numbers}`, start: 'top 85%', once: true },
       })
     }, root)

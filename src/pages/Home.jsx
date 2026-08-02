@@ -101,14 +101,27 @@ export default function Home() {
         })
       })
 
-      /* ---- Stagger внутри сетки преимуществ ---- */
-      gsap.from(`.${styles.featureCard}`, {
-        y: 90,
-        opacity: 0,
+      /* ---- Сетка преимуществ: вертикаль общая, волна — прозрачностью ----
+         Иначе карточки одного ряда весь полёт стоят на разной высоте. */
+      const featuresReveal = {
+        trigger: `.${styles.features}`,
+        start: 'top 78%',
+        once: true,
+      }
+
+      gsap.from(`.${styles.featureGrid}`, {
+        y: 80,
         duration: 0.9,
         ease: 'power3.out',
-        stagger: 0.14,
-        scrollTrigger: { trigger: `.${styles.features}`, start: 'top 78%', once: true },
+        scrollTrigger: featuresReveal,
+      })
+
+      gsap.from(`.${styles.featureCard}`, {
+        opacity: 0,
+        duration: 0.7,
+        ease: 'power2.out',
+        stagger: 0.1,
+        scrollTrigger: featuresReveal,
       })
 
       /* ---- Прогресс всей страницы (для параллакса фона) ---- */

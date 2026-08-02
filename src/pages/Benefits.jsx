@@ -49,14 +49,23 @@ export default function Benefits() {
         scrollTrigger: { trigger: `.${styles.legend}`, start: 'top 85%', once: true },
       })
 
+      /* Вертикаль общая на всю сетку, волна — прозрачностью: карточки
+         одного ряда не должны разъезжаться по высоте во время анимации. */
+      const factsReveal = { trigger: `.${styles.facts}`, start: 'top 82%', once: true }
+
+      gsap.from(`.${styles.facts}`, {
+        y: 70,
+        duration: 0.9,
+        ease: 'power3.out',
+        scrollTrigger: factsReveal,
+      })
+
       gsap.from(`.${styles.factCard}`, {
         opacity: 0,
-        y: 70,
-        scale: 0.94,
-        duration: 0.9,
-        stagger: 0.12,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: `.${styles.facts}`, start: 'top 82%', once: true },
+        duration: 0.7,
+        stagger: 0.1,
+        ease: 'power2.out',
+        scrollTrigger: factsReveal,
       })
     }, root)
 

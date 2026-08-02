@@ -67,16 +67,18 @@
   align-items: stretch;
 }
 
+/* Тёмная рамка под карту: светящийся маршрут и фары грузовика читаются
+   только на тёмном, на кремовой подложке они полностью терялись. */
 .mapBox {
   position: relative;
   height: min(64vh, 540px);
   border-radius: 32px;
   overflow: hidden;
   background:
-    radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.7), transparent 60%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(255, 224, 178, 0.4));
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  box-shadow: 0 34px 90px rgba(120, 50, 0, 0.18);
+    radial-gradient(circle at 50% 35%, rgba(255, 160, 90, 0.22), transparent 62%),
+    linear-gradient(180deg, #3d2c18 0%, #201709 100%);
+  border: 1px solid rgba(255, 190, 130, 0.22);
+  box-shadow: 0 34px 90px rgba(60, 25, 0, 0.32);
 }
 
 .mapBadge {

@@ -42,27 +42,45 @@ export default function Delivery() {
         },
       })
 
-      /* Без rotateY: у сетки была perspective с точкой схода в центре, и на
-         каждом кадре поворота левые карточки сжимались, а правые растягивались
-         — ряд выглядел неровным, пока анимация не закончится. */
+      /* По вертикали лента едет целиком, волна — только прозрачностью:
+         так карточки на каждом кадре стоят на одном уровне. Раньше stagger
+         двигал каждую по Y со своей задержкой и ряд разъезжался лесенкой. */
+      const stagesReveal = {
+        trigger: stagesRef.current,
+        start: 'top 82%',
+        once: true,
+      }
+
+      gsap.from(`.${styles.stages}`, {
+        y: 70,
+        duration: 0.9,
+        ease: 'power3.out',
+        scrollTrigger: stagesReveal,
+      })
+
       gsap.from(`.${styles.stage}`, {
         opacity: 0,
-        y: 80,
-        scale: 0.96,
+        duration: 0.65,
+        stagger: 0.09,
+        ease: 'power2.out',
+        scrollTrigger: stagesReveal,
+      })
+
+      const zonesReveal = { trigger: `.${styles.zones}`, start: 'top 84%', once: true }
+
+      gsap.from(`.${styles.zones}`, {
+        y: 60,
         duration: 0.9,
-        stagger: 0.12,
         ease: 'power3.out',
-        scrollTrigger: { trigger: stagesRef.current, start: 'top 82%', once: true },
+        scrollTrigger: zonesReveal,
       })
 
       gsap.from(`.${styles.zoneCard}`, {
         opacity: 0,
-        scale: 0.92,
-        y: 50,
-        duration: 0.9,
-        stagger: 0.12,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: `.${styles.zones}`, start: 'top 84%', once: true },
+        duration: 0.7,
+        stagger: 0.1,
+        ease: 'power2.out',
+        scrollTrigger: zonesReveal,
       })
     }, root)
 
